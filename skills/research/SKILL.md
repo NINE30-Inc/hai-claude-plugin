@@ -33,7 +33,7 @@ Also agree the window, capital, currency and trading costs. If something is left
 3. Use `run_backtest` with `initial_capital`, `base_currency` and one idempotency key for this request. Hand the person the live-view link it returns, exactly as returned. A live-view link doesn't mean live trading.
 4. Call `wait_for_run` once. If it comes back with `wait.finished: false`, the run is still going: say so, link the live view, and don't call `get_run_results` yet or submit the run again. Only `succeeded` permits a results claim. For `failed`, `cancelled`, `evicted` or `budget_exhausted`, report the run id and the returned reason.
 
-Hai calculates on its own servers. Connected clients can't download raw source bars, and asking for them refuses with `platform_calculation_required`. Use `get_analytics` for server-computed numbers, or do the calculation inside the strategy. Never change credentials or headers to get around this.
+Hai calculates on its own servers. Connected clients can't download raw source rows — bars, indicator and label values, index members, market cap, the markets board, measures and instrument reads, economic series with a symbol — and asking for them refuses with `platform_calculation_required`. The refusal's `details.alternatives` names the derived reads for that route: `get_analytics` for server-computed numbers, `get_shares_outstanding` for share counts, the label definition and coverage reads, `GET /api/v1/markets/groups` for group measures, or a backtest or study that does the calculation inside the strategy. Use the named alternative instead of resending the call, and never change credentials or headers to get around this.
 
 ## Present the result
 
@@ -41,7 +41,7 @@ Use `get_run_results`. Lead with one sentence on what happened, then a few numbe
 
 Link the finished run with the `backtest_url` that `get_run`, `wait_for_run` and `run_backtest` return. For its full order history, use `orders_url`, which opens **Diagnostics → Execution orders**. Both pages need the person's normal Hai sign-in. Don't use `get_live_view` for a finished run, and don't export files unless asked.
 
-Hai's recommendation is `get_run_results.next_step`. With `kind: paper_offer`, briefly offer a paper trade (simulated money) and link it as `https://hai.nine30.com` + its relative `portal_path`; the person starts it there or asks you to (see the `paper-trade` skill). With `kind: refine`, explain the returned reason and the suggested refinement. With no `next_step`, recommend nothing, and don't infer a recommendation from the status or the metrics. If the person asks what to try next, a parameter study (`run_study`) is one option, but don't run it until asked. When comparing variants, report the range of results, not just the winner.
+Hai's recommendation is `get_run_results.next_step`. With `kind: paper_offer`, briefly offer a paper trade (simulated money) and link it as `https://hai.nine30.com` + its relative `portal_path`; the person starts it there or asks you to (see the `paper-trade` skill). Paper trading is part of Hai Plus and above; on Free, mention the upgrade instead of offering to start one. With `kind: refine`, explain the returned reason and the suggested refinement. With no `next_step`, recommend nothing, and don't infer a recommendation from the status or the metrics. If the person asks what to try next, a parameter study (`run_study`) is one option, but don't run it until asked. When comparing variants, report the range of results, not just the winner.
 
 ## Recovery
 

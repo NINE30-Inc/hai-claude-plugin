@@ -7,6 +7,8 @@ description: Run a Hai model forward as a paper trade (simulated money on live p
 
 A paper trade is Hai's simulation: the model decides every trading day on live prices with simulated money, and no real order is ever placed. Call it a paper trade, not live trading.
 
+Paper trading is part of Hai Plus and above. On the Free plan, `run_paper_trade` is refused `plan_limit_reached` with `limit: active_paper_trades`: say so plainly, offer the **Usage & plans** link from `details.upgrade`, and don't retry. Paper trades a Free workspace already has keep running and can still be checked, paused, resumed or stopped.
+
 ## Start one
 
 1. Confirm the published model version to run (`list_strategies`). Prefer a version that already has a backtest, and say so if it doesn't.
