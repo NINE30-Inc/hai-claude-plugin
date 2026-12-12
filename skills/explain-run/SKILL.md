@@ -12,7 +12,8 @@ Explaining is read-only. Don't create, change or rerun anything unless the perso
 
 - `get_run` for the run's status, window and settings, and `get_run_results` for its performance. Results exist only for `succeeded` runs. For any other status, report it with its reason.
 - `get_strategy_source` for the exact strategy version the run used. Explain that version, not the latest one.
-- `get_run_orders` when the question is about specific trades or dates
+- `get_run_trades` for completed intraday trades, holding times and realized results after fees. Use its continuation cursor for subsequent pages.
+- `get_run_orders` for individual orders and their status. For a completed intraday backtest the booked fills are in the report's **Minute results** (`GET /api/v1/runs/{run_id}/minute-results` through `hai_api`, one `session` at a time), and a running one reports progress in sessions
 - `get_study` for a parameter study, and `get_paper_trade` with `get_paper_trade_orders` for a paper trade
 
 If a record is missing or refused, say what's missing. Don't fill the gap from memory.

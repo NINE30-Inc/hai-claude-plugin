@@ -9,6 +9,8 @@ A paper trade is Hai's simulation: the model decides every trading day on live p
 
 Paper trading is part of Hai Plus and above. On the Free plan, `run_paper_trade` is refused `plan_limit_reached` with `limit: active_paper_trades`: say so plainly, offer the **Usage & plans** link from `details.upgrade`, and don't retry. Paper trades a Free workspace already has keep running and can still be checked, paused, resumed or stopped.
 
+This applies to daily models. Intraday (one-minute) paper and live trading are not available yet: they are planned and will need Hai Pro, and a paper trade of an intraday model is refused `intraday_not_released` for every plan. Say so, don't retry, and don't offer a daily-bar stand-in as if it were the same thing. Intraday backtests (Hai Plus and above) are the available way to test such a model.
+
 ## Start one
 
 1. Confirm the published model version to run (`list_strategies`). Prefer a version that already has a backtest, and say so if it doesn't.
