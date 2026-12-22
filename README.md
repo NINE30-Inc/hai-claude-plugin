@@ -41,6 +41,16 @@ You need a Hai account. Sign up at [hai.nine30.com](https://hai.nine30.com).
 - Live trading in your own broker account is human-only. The plugin reads Live trades and can prepare a review link, but it never creates, changes, starts or approves anything there.
 - The plugin includes no scripts, hooks or local programs. It's configuration and Markdown only.
 
+## Hai's own promotion in results
+
+Hai is made by NINE30, Inc. and has a free plan and paid plans. Some results mention Hai's own paid plans or features:
+
+- When your plan does not include something you asked for, or an allowance is used up, the refusal says so. It can name the paid plan that includes it and link to Hai's plans page.
+- When you read a backtest or a paper trade, the result can suggest the next step in Hai, such as a paper trade or a Live setup page.
+- Tool descriptions say which features need a paid plan.
+
+There are no affiliate links and no promotion of other companies' products.
+
 ## Links
 
 - Setup and usage: [hai.nine30.com/connectors](https://hai.nine30.com/connectors)
