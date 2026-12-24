@@ -8,38 +8,25 @@ Hai is a research and simulation platform. Nothing it returns is investment advi
 
 | Component | What it does |
 |---|---|
-| Hai connector (`.mcp.json`) | A remote MCP server at `https://hai.nine30.com/api/mcp`. Sign-in uses OAuth with your Hai account, and Claude never sees your password. |
+| Hai connector | A remote MCP server at `https://hai.nine30.com/api/mcp`. You sign in on Hai's own page with your Hai account. |
 | `connect` skill | Checks the connection with an identity read, names the connected workspace and permissions, and helps recover a missing or expired sign-in. |
 | `research` skill | The starting point for trading ideas, including "I want to trade ..." requests that don't name Hai. It searches Hai's own instruments and coverage first, confirms the rules in plain words, then builds and backtests the model and links its report and order history. |
 | `explain-run` skill | Explains a backtest, study or paper trade from Hai's own records, keeping recorded facts apart from interpretation, and links the report or order history. |
 | `live` skill | Checks your existing Live trades and brokerage accounts (status, holdings, orders), read-only. It can also prepare a new Live sleeve as a review link; you check it and start it yourself in Hai. |
 | `paper-trade` skill | Starts, checks, reschedules, pauses and stops paper trades. Paper trades use simulated money and never place real orders. |
 
-## Install
+## Getting started
 
-**Claude Code:**
+Add Hai from the plugin directory in Claude or Cursor, then sign in with your Hai account when asked. To check the connection, ask "Connect to Hai and tell me which workspace this is".
 
-```sh
-claude plugin marketplace add NINE30-Inc/hai-claude-plugin
-claude plugin install nine30-hai@nine30-hai
-```
-
-To update an existing install: `claude plugin update nine30-hai@nine30-hai` (automatic updates are off by default for this marketplace).
-
-Then run `/mcp`, select **hai** and sign in. Ask "Connect to Hai and tell me which workspace this is" to check the connection.
-
-**Claude (web, desktop and Cowork):** in **Plugins** (older versions: Settings → Customize → Plugins), add the marketplace `NINE30-Inc/hai-claude-plugin`, install **Hai**, then connect it from the plugin's **Connectors** tab. Plugins need a paid Claude plan; on Claude Free, add `https://hai.nine30.com/api/mcp` as a custom connector instead (tools only, no skills).
-
-**Cursor:** install **Hai** from the [Cursor Marketplace](https://cursor.com/marketplace) once listed, or add just the Hai connector with one click: [Add to Cursor](https://cursor.com/install-mcp?name=hai&config=eyJ1cmwiOiJodHRwczovL2hhaS5uaW5lMzAuY29tL2FwaS9tY3AifQ==) (or add `https://hai.nine30.com/api/mcp` under Cursor Settings → MCP). Sign in when Cursor asks (Cursor Settings → MCP → hai → Connect). The plugin's Cursor manifest is `.cursor-plugin/plugin.json`; it uses the same skills and connector.
-
-You need a Hai account. Sign up at [hai.nine30.com](https://hai.nine30.com).
+You need a Hai account. Sign up at [hai.nine30.com](https://hai.nine30.com). The step-by-step guide for each app is at [hai.nine30.com/connectors](https://hai.nine30.com/connectors).
 
 ## What the plugin sends and fetches
 
-- Every tool call goes to `https://hai.nine30.com/api/mcp`, authenticated with the OAuth grant you approve. The grant's scopes decide what Claude can do, and you can revoke it at any time on the [Connect](https://hai.nine30.com/connect) page in Hai.
+- Every tool call goes to `https://hai.nine30.com/api/mcp`, under the access you approve when you sign in. The permissions you choose decide what Claude can do, and you can withdraw them at any time on the [Connect](https://hai.nine30.com/connect) page in Hai.
 - Read tools (market data, runs, results and orders) run without changing anything. Tools that create or change things (models, backtests, studies, paper trades and preferences) are marked destructive, so Claude asks before each one.
 - Live trading in your own broker account is human-only. The plugin reads Live trades and can prepare a review link, but it never creates, changes, starts or approves anything there.
-- The plugin includes no scripts, hooks or local programs. It's configuration and Markdown only.
+- The plugin is text only. It runs nothing on your computer.
 
 ## Hai's own promotion in results
 

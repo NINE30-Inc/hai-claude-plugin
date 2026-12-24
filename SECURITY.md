@@ -8,11 +8,9 @@ Include what you found, how to reproduce it, and what it affects. We acknowledge
 
 ## Scope
 
-- This plugin: its manifests (`.claude-plugin/`, `.cursor-plugin/`), `.mcp.json` and skills.
-- The Hai MCP server it connects to, `https://hai.nine30.com/api/mcp`, and its OAuth sign-in.
+- This plugin: its manifests, its connector entry and its skills.
+- The Hai MCP server it connects to, and its sign-in.
 
 ## What the plugin does
 
-The plugin contains configuration and Markdown only: no scripts, hooks or local programs. Every tool call goes to `https://hai.nine30.com/api/mcp`, authenticated with the OAuth grant you approve in Hai. You choose the grant's permissions and can revoke it at any time on Hai's Connect page. Live trading in your own brokerage account is never started or changed through the plugin.
-
-Privacy policy: https://hai.nine30.com/privacy · Terms: https://hai.nine30.com/terms
+The plugin is text only and runs nothing on your computer. Every tool call goes to Hai's own server, under the access you approve when you sign in to Hai. You choose the permissions and can withdraw them at any time on Hai's Connect page. Live trading in your own brokerage account is never started or changed through the plugin.
