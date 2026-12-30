@@ -13,4 +13,4 @@ Include what you found, how to reproduce it, and what it affects. We acknowledge
 
 ## What the plugin does
 
-The plugin is text only and runs nothing on your computer. Every tool call goes to Hai's own server, under the access you approve when you sign in to Hai. You choose the permissions and can withdraw them at any time on Hai's Connect page. Live trading in your own brokerage account is never started or changed through the plugin.
+The plugin is text only and runs nothing on your computer. Every tool call goes to Hai's own server, under the access you approve when you sign in to Hai. You choose the permissions and can withdraw them at any time on Hai's Agent connections page. Live trading in your own brokerage account is never started or changed through the plugin.

@@ -6,7 +6,7 @@ model: fable
 
 # Hai Live: check and prepare, never act
 
-Hai's Live trading places real orders in the person's own broker account. From Claude, Live is read-only plus a prepared review link. Every Live change (create, start, pause, resume, stop, settings, order approval) is the person's own action in the signed-in Hai portal. A Live write from Claude answers `human_action_required` with `details.url`: hand the person that link and stop.
+Hai's Live trading places real orders in the person's own broker account. From Claude, Live is read-only plus a prepared review link. Every Live change (create, start, pause, resume, stop, settings, order approval) is the person's own action in the signed-in Hai portal. A Live write from Claude answers `human_action_required` with `details.url`: hand the person that link and stop. Live trading is part of Hai Pro.
 
 ## Check an existing Live trade
 

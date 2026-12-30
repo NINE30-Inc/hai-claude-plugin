@@ -1,11 +1,11 @@
 ---
 name: paper-trade
-description: Run a Hai model forward as a paper trade (simulated money on live prices) and check on it. Use when someone wants to watch a backtested model trade going forward, change when it decides, or pause, resume or stop a paper trade.
+description: Run a Hai model forward as a paper trade (simulated money, never a real order) and check on it. Use when someone wants to watch a backtested model trade going forward, change when it decides, or pause, resume or stop a paper trade.
 ---
 
 # Paper trade a Hai model
 
-A paper trade is Hai's simulation: the model decides every trading day on live prices with simulated money, and no real order is ever placed. Call it a paper trade, not live trading.
+A paper trade is Hai's simulation: the model decides every trading day at its decision time with simulated money, and no real order is ever placed. With an execution profile (the `typical`, `stressed` and `no_costs` presets) every decision evaluates the latest completed session of the book's market and fills at that close. Only a legacy costs book reads the day's prices so far. Call it a paper trade, not live trading.
 
 Paper trading is part of Hai Plus and above. On the Free plan, `run_paper_trade` is refused `plan_limit_reached` with `limit: active_paper_trades`: say so plainly, offer the **Usage & plans** link from `details.upgrade`, and don't retry. Paper trades a Free workspace already has keep running and can still be checked, paused, resumed or stopped.
 
